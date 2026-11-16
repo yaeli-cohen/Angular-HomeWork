@@ -1,0 +1,57 @@
+<main class="page" dir="rtl">
+  <form class="order-form" [formGroup]="technicianVisitForm" (ngSubmit)="onSubmit()">
+    <header class="form-header">
+      <h1>הזמנת ביקור טכנאי</h1>
+      <p>מלאו את הפרטים ונחזור אליכם לתיאום הביקור.</p>
+    </header>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="date">תאריך:</label>
+        <input type="date" id="date" formControlName="date">
+      </div>
+
+      <div class="form-field">
+        <label for="customerName">שם לקוח:</label>
+        <input type="text" id="customerName" formControlName="customerName">
+      </div>
+
+      <div class="form-field">
+        <label for="address">כתובת:</label>
+        <input type="text" id="address" formControlName="address">
+      </div>
+
+      <div class="form-field">
+        <label for="city">עיר:</label>
+        <input type="text" id="city" formControlName="city">
+      </div>
+
+      <div class="form-field">
+        <label for="phone">טלפון:</label>
+        <input type="tel" id="phone" formControlName="phone">
+      </div>
+
+      <div class="form-field">
+        <label for="reason">סיבת הזימון:</label>
+        <select id="reason" formControlName="reason">
+          <option value="">בחרו סיבה</option>
+          <option *ngFor="let reason of reasons" [value]="reason">{{ reason }}</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="invoiceNumber">מספר חשבונית:</label>
+        <input type="text" id="invoiceNumber" formControlName="invoiceNumber">
+      </div>
+
+      <div class="form-field form-field-wide">
+        <label for="description">תיאור התקלה:</label>
+        <textarea id="description" formControlName="description" rows="4"></textarea>
+      </div>
+    </div>
+
+    <button class="submit-button" type="submit">
+      שליחת בקשה
+    </button>
+  </form>
+</main>

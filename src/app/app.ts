@@ -4,8 +4,9 @@ import { Router, RouterOutlet } from '@angular/router';
 import { Marks } from './marks/marks';
 import { ParentLesson5 } from './parent-lesson-5/parent-lesson-5';
 import { ChildLesson5 } from './child-lesson-5/child-lesson-5';
+import { Lesson6 } from './lesson-6/lesson-6';
 @Component({
-  imports: [FormsModule, Marks, RouterOutlet, ParentLesson5, ChildLesson5],
+  imports: [FormsModule, Marks, RouterOutlet, ParentLesson5, ChildLesson5, Lesson6],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css'
