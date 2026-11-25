@@ -26,7 +26,10 @@ technicianVisitForm: FormGroup = new FormGroup({
     customerName: new FormControl('', [Validators.required]),
     address: new FormControl('', [Validators.required]),
     city: new FormControl('', [Validators.required]),
-    phone: new FormControl('', [Validators.required, Validators.minLength(9), Validators.maxLength(10)]),
+    phone: new FormControl('', [
+      Validators.required,
+      Validators.pattern(/^0?\d{8,9}$/)
+    ]),
     reason: new FormControl('', [Validators.required]),
     invoiceNumber: new FormControl(''),
     description: new FormControl('', [Validators.required])

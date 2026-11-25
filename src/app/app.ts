@@ -1,12 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterOutlet } from '@angular/router';
-import { Marks } from './marks/marks';
-import { ParentLesson5 } from './parent-lesson-5/parent-lesson-5';
-import { ChildLesson5 } from './child-lesson-5/child-lesson-5';
+import { Router } from '@angular/router';
 import { Lesson6 } from './lesson-6/lesson-6';
+import { RequestDistanceLesson7 } from './request-distance-lesson-7/request-distance-lesson-7';
 @Component({
-  imports: [FormsModule, Marks, RouterOutlet, ParentLesson5, ChildLesson5, Lesson6],
+  imports: [FormsModule, Lesson6, RequestDistanceLesson7],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css'

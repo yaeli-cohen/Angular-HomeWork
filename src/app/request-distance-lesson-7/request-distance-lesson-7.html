@@ -1,0 +1,31 @@
+<main [dir]="language === 'en' ? 'ltr' : 'rtl'">
+  <h1>{{ language === 'en' ? 'Request for Arnona Discount' : 'בקשה להנחה בארנונה' }}</h1>
+
+  <form (ngSubmit)="onSubmit()" #form="ngForm">
+    <label for="name">{{ language === 'en' ? 'Name:' : 'שם:' }}</label>
+    <input type="text" id="name" [(ngModel)]="name" name="name" required>
+
+    <label for="phone">{{ language === 'en' ? 'Phone:' : 'טלפון:' }}</label>
+    <input type="tel" id="phone" [(ngModel)]="phone" name="phone" required>
+
+    <label for="address">{{ language === 'en' ? 'Address:' : 'כתובת:' }}</label>
+    <input type="text" id="address" [(ngModel)]="address" name="address">
+
+    <label for="numberOfChildren">{{ language === 'en' ? 'Number of children:' : 'מספר ילדים:' }}</label>
+    <input type="number" id="numberOfChildren" [(ngModel)]="numberOfChildren" name="numberOfChildren">
+
+    <label for="averageIncome">{{ language === 'en' ? 'Average income per person:' : 'הכנסה ממוצעת לנפש:' }}</label>
+    <input type="number" id="averageIncome" [(ngModel)]="averageIncome" name="averageIncome">
+
+    <label for="comments">{{ language === 'en' ? 'Comments:' : 'הערות:' }}</label>
+    <textarea id="comments" [(ngModel)]="comments" name="comments"></textarea>
+
+    <button type="submit" [disabled]="form.invalid">
+      {{ language === 'en' ? 'Send' : 'שלח' }}
+    </button>
+  </form>
+
+  @if (submissionMessage) {
+    <p role="status">{{ submissionMessage }}</p>
+  }
+</main>

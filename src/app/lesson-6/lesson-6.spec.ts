@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 import { Lesson6 } from './lesson-6';
 
@@ -8,7 +9,8 @@ describe('Lesson6', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Lesson6]
+      imports: [Lesson6],
+      providers: [provideZonelessChangeDetection()]
     })
     .compileComponents();
 
