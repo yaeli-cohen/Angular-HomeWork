@@ -12,11 +12,20 @@
   <input type="checkbox" [checked]="question()" (change)="onQuestionChange($event)">
   האם קראת ואישרת את התקנון?
 </label>
+<button (click)="requestPermission('מנהל')" [disabled]="permissionPending()">בדיקת הרשאת מנהל</button>
+<button (click)="requestPermission('מזכיר')" [disabled]="permissionPending()">בדיקת הרשאת מזכיר</button>
+@if (permissionPending()) {
+  <p>בודק הרשאה...</p>
+} @else if (userRole() === 'מנהל') {
+  <app-incomes-lesson-8></app-incomes-lesson-8>
+} @else if (userRole() === 'מזכיר') {
+  <app-customers-lesson-8></app-customers-lesson-8>
+}
 <!--
 <button (click)="goToParentLesson4()" [disabled]="!question()">היכנס</button> <br><br>
 
 <router-outlet></router-outlet> -->
 
 <!-- <app-parent-lesson-5></app-parent-lesson-5> -->
- <app-lesson-6></app-lesson-6>
- <app-request-distance-lesson-7></app-request-distance-lesson-7>
+ <!-- <app-lesson-6></app-lesson-6>
+ <app-request-distance-lesson-7></app-request-distance-lesson-7> -->

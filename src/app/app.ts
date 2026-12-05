@@ -3,13 +3,21 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Lesson6 } from './lesson-6/lesson-6';
 import { RequestDistanceLesson7 } from './request-distance-lesson-7/request-distance-lesson-7';
+import { CustomersLesson8 } from './customers-lesson-8/customers-lesson-8';
+import { IncomesLesson8 } from './incomes-lesson-8/incomes-lesson-8';
+//import {Promise} from 'es6-promise';
+
+type UserRole = 'מנהל' | 'מזכיר';
+
 @Component({
-  imports: [FormsModule, Lesson6, RequestDistanceLesson7],
+  imports: [FormsModule, Lesson6, RequestDistanceLesson7, CustomersLesson8, IncomesLesson8],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
+  userRole = signal<UserRole | null>(null);
+  permissionPending = signal(false);
   private router = inject(Router);
 
   title: string = "Access to install educational software on the computer";
@@ -31,6 +39,23 @@ export class App {
   goToParentLesson4(): void {
     if (this.question()) {
       void this.router.navigate(['/parent-lesson-4']);
+    }
+  }
+
+  getPermission(role: UserRole): Promise<UserRole> {
+    return new Promise((resolve) => {
+      setTimeout(() => resolve(role), 2000);
+    });
+  }
+
+  async requestPermission(role: UserRole): Promise<void> {
+    this.userRole.set(null);
+    this.permissionPending.set(true);
+
+    try {
+      this.userRole.set(await this.getPermission(role));
+    } finally {
+      this.permissionPending.set(false);
     }
   }
 }
