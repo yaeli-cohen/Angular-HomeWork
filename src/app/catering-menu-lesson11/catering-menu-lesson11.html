@@ -1,0 +1,26 @@
+<!--הוסיפי קומפוננטה עבור בחירת תפריט לקייטרינג
+  הגדירי רשימת כותרות : סלטים, מנת פתיחה, מנה עיקרית, תוספות,
+מנה אחרונה -->
+<div>
+    <button [matMenuTriggerFor]="saladsMenu" >סלטים</button>
+    <mat-menu #saladsMenu="matMenu">
+        <button mat-menu-item *ngFor="let salad of listOfSalads">{{salad}}</button>
+    </mat-menu>
+
+    <button [matMenuTriggerFor]="appetizersMenu" >מנות פתיחה</button>
+    <mat-menu #appetizersMenu="matMenu">
+        <button mat-menu-item *ngFor="let appetizer of listOfAppetizers">{{appetizer}}</button>
+    </mat-menu>
+    <button [matMenuTriggerFor]="mainCoursesMenu" >מנה עיקרית</button>
+    <mat-menu #mainCoursesMenu="matMenu">
+        <button mat-menu-item *ngFor="let mainCourse of listOfMainCourses">{{mainCourse}}</button>
+    </mat-menu>
+    <button [matMenuTriggerFor]="sidesMenu" >תוספות</button>
+    <mat-menu #sidesMenu="matMenu">
+        <button mat-menu-item *ngFor="let side of listOfSides">{{side}}</button>
+    </mat-menu>
+    <button [matMenuTriggerFor]="dessertsMenu"  >מנה אחרונה</button>
+    <mat-menu #dessertsMenu="matMenu">
+        <button mat-menu-item *ngFor="let dessert of listOfDesserts">{{dessert}}</button>
+    </mat-menu>
+</div>

@@ -7,11 +7,12 @@ import { CustomersLesson8 } from './customers-lesson-8/customers-lesson-8';
 import { IncomesLesson8 } from './incomes-lesson-8/incomes-lesson-8';
 //import {Promise} from 'es6-promise';
 import { DirectiveLesson10 } from './directive-lesson-10/directive-lesson-10';
+import { CateringMenuLesson11 } from './catering-menu-lesson11/catering-menu-lesson11';
 
 type UserRole = 'מנהל' | 'מזכיר';
 
 @Component({
-  imports: [FormsModule, Lesson6, RequestDistanceLesson7, CustomersLesson8, IncomesLesson8, DirectiveLesson10],
+  imports: [FormsModule, Lesson6, RequestDistanceLesson7, CustomersLesson8, IncomesLesson8, DirectiveLesson10, CateringMenuLesson11],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css'
