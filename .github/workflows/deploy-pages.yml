@@ -1,0 +1,68 @@
+# תהליך CD — בנייה ופרסום האתר ל-GitHub Pages
+# כל דחיפה ל-main בונה את פרויקט ה-Angular ומפרסמת את התוצר ל-GitHub Pages.
+# דרישה חד-פעמית בהגדרות הריפו: Settings → Pages → Source: GitHub Actions
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch: # מאפשר הפעלה ידנית מלשונית Actions
+
+# הרשאות מינימליות הנדרשות לפרסום ל-Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# רק פרסום אחד בו-זמנית; לא מבטלים פרסום שכבר רץ
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # אתר פרויקט ב-GitHub Pages מוגש תחת /<שם-הריפו>/,
+      # לכן base-href חייב להיות שם הריפו (או "/" אם זה ריפו בשם <user>.github.io)
+      - name: Build
+        run: npm run build -- --base-href "/${{ github.event.repository.name }}/"
+
+      # מוסיף .nojekyll כדי ש-GitHub Pages לא יתעלם מקבצים שמתחילים בקו תחתון
+      - name: Add .nojekyll
+        run: touch dist/first-project/browser/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/first-project/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
